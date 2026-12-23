@@ -1,0 +1,9 @@
+[Unit]
+Description=Remove re-downloadable caches and old tool versions (server-cleanup)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/server-cleanup
+Nice=10
+IOSchedulingClass=idle

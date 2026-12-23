@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly server-healthcheck
+
+[Timer]
+# First Monday of the month, after the cleanup runs and well clear of the patch window.
+OnCalendar=Mon *-*-01..07 08:00 UTC
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

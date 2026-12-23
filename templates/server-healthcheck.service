@@ -1,0 +1,8 @@
+[Unit]
+Description=Monthly read-only server health report (server-healthcheck)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/server-healthcheck --quiet
+Nice=10
+IOSchedulingClass=idle

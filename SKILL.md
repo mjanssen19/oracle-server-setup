@@ -388,6 +388,9 @@ Details are in [`reference/patching.md`](reference/patching.md). Templates:
 - Things apt doesn't cover (Docker images, npm globals, native Pi-hole) get
   their own cadence, and each one is written down.
 - Success pings Healthchecks.io; failure goes to ntfy.
+- Install the twice-weekly **disk cleanup** too (`templates/server-cleanup.sh`, `.service`, `.timer`,
+  see [`reference/disk-cleanup.md`](reference/disk-cleanup.md)): remote editor builds, agent CLI
+  versions, package caches and container leftovers otherwise fill a dev server by several GB a month.
 
 **Verify:**
 - `systemctl list-timers nightly-patch.timer`
@@ -555,6 +558,14 @@ Then from the laptop:
 - Schedule a reminder: a quarterly look at `ss -tulpn`, the outside port scan,
   the Access policies and a test restore.
 
+**Keep it healthy** ([`reference/health-check.md`](reference/health-check.md),
+[`reference/disk-cleanup.md`](reference/disk-cleanup.md)):
+- Install `templates/server-cleanup.sh` (twice a week) and `templates/server-healthcheck.sh`
+  (first Monday of the month), each with its `.service` and `.timer`. Dry-run the cleanup first.
+- Every month, collect the health reports from all servers and review them: every WARN gets an
+  outcome (fixed, accepted with a reason, or a dated task), plus the checks a script can't do
+  (backups, restic, Cloudflare, Tailscale, keys). Write the result in the setup log.
+
 ---
 
 ## Reference index
@@ -573,8 +584,10 @@ Then from the laptop:
 | [`reference/cloudflare.md`](reference/cloudflare.md) | tunnel over the API, standard connector install, rotation, Access, WAF, cloudflared gotchas |
 | [`reference/patching.md`](reference/patching.md) | why stock u-u fails, the nightly script, holds, non-apt updates |
 | [`reference/workloads.md`](reference/workloads.md) | loopback binding, Docker and DOCKER-USER, systemd sandbox, rootless runners, nginx/Caddy notes |
+| [`reference/health-check.md`](reference/health-check.md) | the monthly `server-healthcheck` report, what it warns on, the review checklist |
+| [`reference/disk-cleanup.md`](reference/disk-cleanup.md) | what fills a dev/agent server, the twice-weekly `server-cleanup` script, what it never touches, hooks |
 | [`reference/backups-and-monitoring.md`](reference/backups-and-monitoring.md) | Oracle full-disk backup schedule, restic to R2 for config files, restores, Healthchecks, ntfy, external probes |
 | [`reference/macos-home-server.md`](reference/macos-home-server.md) | easy hardening for a Mac home server |
 | [`reference/linux-home-server.md`](reference/linux-home-server.md) | lurch-style home server: UFW, Pi-hole, Caddy plus mkcert, media stack |
 | [`reference/lessons-learned.md`](reference/lessons-learned.md) | dated incidents from the three reference servers |
-| `templates/` | drop-in files and scripts, including `cf-hostname.sh`, `oci-seclist.sh`, `with-secrets.sh` |
+| `templates/` | drop-in files and scripts, including `cf-hostname.sh`, `oci-seclist.sh`, `with-secrets.sh`, `server-cleanup.sh`, `server-healthcheck.sh` |
